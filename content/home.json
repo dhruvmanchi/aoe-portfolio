@@ -1,0 +1,43 @@
+{
+  "title": "Dhruv's AOE Portfolio",
+  "years": [
+    {
+      "id": "freshman-year",
+      "name": "Freshman Year",
+      "courses": [
+        {
+          "name": "Technology Engineering and Design",
+          "projects": [
+            {"key": "rocket", "label": "Rocket Project", "art": "sand", "line": "A rocket launch system that can safely return a human from orbit."},
+            {"key": "bridge", "label": "Bridge Project", "art": "sand", "line": "A bridge that can safely and effectively handle rush hour traffic."},
+            {"key": "putt", "label": "Putt Putt Project", "art": "photo", "focus": "50% 62%", "line": "A Putt-Putt course for hospital patients to play and learn about cell biology."},
+            {"key": "paper", "label": "Paper Airplane Project", "art": "plane", "line": "A paper airplane that flies as far as possible using traditional folding techniques."},
+            {"key": "puzzle", "label": "Puzzle Cube Project", "art": "cube", "line": "Scrap hardwood used as raw material for a desktop novelty item."}
+          ]
+        },
+        {
+          "name": "Project Lead The Way Introduction to Engineering and Design",
+          "projects": [
+            {"key": "lego", "label": "Lego Project", "art": "dark", "line": "Something new made out of an already existing Lego set."},
+            {"key": "automata", "label": "Automata Project", "art": "photo", "focus": "50% 12%", "line": "A mechanical toy that uses a system of cams to transform rotational motion."},
+            {"key": "stories", "label": "Children Stories", "art": "photo", "line": "Keeping the characters in children's stories safe."},
+            {"key": "hcd", "label": "Engineering Grand Challenge Project", "art": "dark", "line": "Providing access to clean water, a problem that impacts millions of people."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sophomore-year",
+      "name": "Sophomore Year",
+      "courses": [
+        {
+          "name": "Flexible Automation and Robotics",
+          "projects": [
+            {"key": "laser", "label": "Laser Cutting Project", "art": "disc", "line": "Wooden magnets designed and produced for a local business."},
+            {"key": "far", "label": "Automata FAR Project", "art": "photo", "focus": "50% 45%", "line": "A sunset on a beach where birds are flying and you can see the waves."}
+          ]
+        }
+      ]
+    }
+  ]
+}
