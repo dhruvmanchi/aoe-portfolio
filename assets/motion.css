@@ -130,8 +130,9 @@ a {
   gap: 4px;
   height: 100%;
   margin: 0;
-  padding: 0 clamp(12px, 2vw, 24px);
+  padding: 0 clamp(12px, 2vw, 24px) 0 0;
   overflow-x: auto;
+  scroll-padding-left: 110px;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   list-style: none;
@@ -144,6 +145,26 @@ a {
 .tabs li {
   flex: none;
   display: flex;
+}
+
+/* Home stays pinned to the left edge while the project tabs scroll under it. */
+.tabs li:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-left: clamp(12px, 2vw, 24px);
+  background: var(--ink-deep);
+}
+
+.tabs li:first-child::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 20px;
+  background: linear-gradient(to right, var(--ink-deep), transparent);
+  pointer-events: none;
 }
 
 .tabs a {
@@ -196,6 +217,7 @@ a {
 
 .progress {
   position: absolute;
+  z-index: 2;
   right: 0;
   bottom: 0;
   left: 0;

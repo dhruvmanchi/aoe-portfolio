@@ -273,7 +273,10 @@
     const current = strip && strip.querySelector("[aria-current]");
     if (current) {
       const center = () => {
-        strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+        // Home is pinned at the left, so center within the space beside it.
+        const pinned = strip.firstElementChild.offsetWidth;
+        const spare = strip.clientWidth - pinned - current.offsetWidth;
+        strip.scrollLeft = current.offsetLeft - pinned - Math.max(0, spare / 2);
       };
       center();
       addEventListener("resize", center);
