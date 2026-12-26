@@ -271,7 +271,11 @@
     const strip = document.querySelector(".tabs");
     const current = strip && strip.querySelector("[aria-current]");
     if (current) {
-      strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+      const center = () => {
+        strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+      };
+      center();
+      addEventListener("resize", center);
     }
 
     // Chrome, Edge and Safari cross-fade pages from CSS alone.
