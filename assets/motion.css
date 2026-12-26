@@ -1,5 +1,6 @@
 /* ==========================================================================
-   AoE Portfolio: shared design + motion system for every project page.
+   AoE Portfolio: shared design + motion system for the home page and every
+   project page.
 
    How the motion is layered (each layer owns a different element or CSS
    property, so they never fight over the same `transform`):
@@ -492,9 +493,215 @@ a {
   transform: scaleX(1);
 }
 
+/* 8b. Home page ============================================================ */
+
+html:has(.home) {
+  scroll-padding-top: 0; /* no project bar on this page */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home) {
+    scroll-behavior: smooth;
+  }
+}
+
+.home .hero {
+  align-content: center;
+  gap: clamp(22px, 3vw, 34px);
+  min-height: clamp(340px, 54vh, 520px);
+}
+
+.years {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px clamp(20px, 4vw, 44px);
+}
+
+.years a {
+  padding: 8px 2px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--t-mid) var(--ease-out);
+}
+
+.years a:hover,
+.years a:focus-visible {
+  border-color: var(--paper);
+}
+
+.years a:focus-visible {
+  outline-color: var(--paper);
+}
+
+.year__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.year__head h2 {
+  font: 700 clamp(1.8rem, 3.6vw, 2.7rem) / 1.2 var(--font-display);
+}
+
+.year__head p {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.year__body {
+  padding-block: clamp(30px, 4vw, 52px) clamp(44px, 6vw, 80px);
+}
+
+.course + .course {
+  margin-top: clamp(40px, 5.4vw, 68px);
+}
+
+.course h3 {
+  margin-bottom: clamp(18px, 2.2vw, 26px);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font: 400 clamp(1.3rem, 2.3vw, 1.7rem) / 1.3 var(--font-display);
+  text-wrap: balance;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 0;
+  list-style: none;
+}
+
+.cards__item {
+  grid-column: span 3;
+}
+
+.cards__item--s {
+  grid-column: span 2;
+}
+
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.project__art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--ink);
+}
+
+.cards__item--s .project__art {
+  aspect-ratio: 4 / 3;
+}
+
+.project__art img {
+  position: absolute; /* so a picture never changes its card's height */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Drawings saved on white sit straight on the sand colour instead of in a box. */
+.project__art--sand,
+.project__art--cube {
+  background: var(--sand);
+}
+
+.project__art--sand img {
+  padding: 5% 6%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* The same idea for a model saved on dark grey. */
+.project__art--dark {
+  background: #333;
+}
+
+.project__art--dark img {
+  padding: 5% 0;
+  object-fit: contain;
+}
+
+/* The airplane's own background colours carry on above and below the picture. */
+.project__art--plane {
+  background: linear-gradient(rgb(240 111 45) 50%, rgb(107 50 16) 50%);
+}
+
+.project__art--plane img {
+  object-fit: contain;
+}
+
+/* The magnet is cut out along its round edge. */
+.project__art--disc {
+  background: var(--ink-deep);
+}
+
+.project__art--disc img {
+  inset: 6% 0;
+  width: auto;
+  height: 88%;
+  margin-inline: auto;
+  aspect-ratio: 1;
+  clip-path: circle(47.6%);
+}
+
+/* The puzzle cube is cut out of a screenshot along its own edges. */
+.project__art--cube img {
+  inset: 8% 0;
+  width: auto;
+  height: 84%;
+  margin-inline: auto;
+  aspect-ratio: 480 / 540;
+  clip-path: polygon(36.9% 2.6%, 96.7% 17.5%, 96.7% 71%, 62.7% 97.4%, 3.6% 82.7%, 3% 29.7%);
+}
+
+.project__bar {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: center;
+  gap: 4px 16px;
+  padding: clamp(14px, 1.7vw, 20px) clamp(16px, 2vw, 24px) clamp(16px, 1.9vw, 22px);
+}
+
+.project__bar h4 {
+  font: 600 1.12rem/1.4 var(--font-body);
+}
+
+.project__bar p {
+  grid-column: 1 / -1;
+  color: #cfccc6;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.project__arrow {
+  display: block;
+  color: var(--sand);
+}
+
 /* 9. Hover: lift, glow, zoom inside the frame =============================== */
 
 .card::after,
+.project::after,
 .frame::after {
   content: "";
   position: absolute;
@@ -511,6 +718,7 @@ a {
 
 @media (hover: hover) {
   .card:hover::after,
+  .project:hover::after,
   .frame:hover::after {
     opacity: 1;
   }
@@ -518,9 +726,28 @@ a {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card,
+  .project,
+  .project__art img,
+  .project__arrow,
   .frame,
   .frame img {
     transition: transform var(--t-mid) var(--ease-out);
+  }
+
+  .project:hover {
+    transform: translate3d(0, -5px, 0);
+  }
+
+  .project:hover img {
+    transform: scale(1.035);
+  }
+
+  .project:hover .project__arrow {
+    transform: translate3d(6px, 0, 0);
+  }
+
+  .project:active {
+    transform: translate3d(0, -2px, 0) scale(0.995);
   }
 
   .card:hover {
@@ -628,7 +855,8 @@ a {
     animation-timeline: view();
   }
 
-  .motion .frame img {
+  .motion .frame img,
+  .motion .project__art img {
     animation: settle linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 42%;
@@ -803,6 +1031,33 @@ a {
 }
 
 /* 14. Smaller screens ====================================================== */
+
+@media (max-width: 860px) {
+  .cards__item--s {
+    grid-column: span 3;
+  }
+
+  /* Three small cards become a pair and one full-width card. */
+  .cards__item--s:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cards__item--s:last-child .project__art {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards__item,
+  .cards__item--s {
+    grid-column: 1 / -1;
+  }
+
+  .cards__item .project__art,
+  .cards__item--s:last-child .project__art {
+    aspect-ratio: 16 / 10;
+  }
+}
 
 @media (max-width: 1000px) {
   .col--s {

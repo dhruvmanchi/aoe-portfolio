@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AoE Portfolio: shared motion logic for every project page.
+   AoE Portfolio: shared motion logic for the home page and every project page.
    Plain JavaScript, no libraries. The look of each effect lives in motion.css;
    this file only decides when things happen.
    ========================================================================== */
@@ -187,6 +187,7 @@
     };
 
     const stateFor = (target) => {
+      if (target.closest(".project__art")) return "media";
       if (target.closest("a, button, [role=button]")) return "link";
       if (target.closest(".frame")) return "media";
       if (target.closest(".text p, .text li")) return "text";
